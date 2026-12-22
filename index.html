@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Um Monte de Sísifo — Blog</title>
+  <style>
+    :root {
+      --areia: #F4ECE1;
+      --papel: #FFFDF9;
+      --rocha: #3B2F2F;
+      --terracota: #B85D3B;
+      --terracota-escura: #934529;
+      --ocre: #C68B59;
+      --borda: #D8C7B2;
+      --texto-suave: #6B5B53;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--areia);
+      color: var(--rocha);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+
+    .topo {
+      background: var(--papel);
+      border-bottom: 3px solid var(--rocha);
+      padding: 24px 16px;
+    }
+
+    .topo-interno {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .marca {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .marca h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .marca p {
+      margin: 2px 0 0;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .acoes-topo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    button, .btn {
+      appearance: none;
+      border: 2px solid var(--rocha);
+      background: var(--papel);
+      color: var(--rocha);
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--rocha);
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    button:hover, .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--rocha);
+    }
+
+    .btn-primario {
+      background: var(--terracota);
+      color: #FFFDF9;
+    }
+
+    .btn-primario:hover {
+      background: var(--terracota-escura);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .caixa {
+      background: var(--papel);
+      border: 2px solid var(--rocha);
+      box-shadow: 5px 5px 0 var(--ocre);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      background: var(--areia);
+      border: 1px solid var(--rocha);
+      padding: 2px 8px;
+      color: var(--rocha);
+      font-weight: 600;
+    }
+
+    .post h2 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+
+    .post-corpo p {
+      margin: 0 0 12px;
+      white-space: pre-line;
+    }
+
+    .midia {
+      margin: 14px 0 16px;
+      border: 2px solid var(--rocha);
+      background: #1E1916;
+    }
+
+    .midia iframe,
+    .midia video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    .post-rodape {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--borda);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .comentarios {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--borda);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .comentario-item {
+      background: var(--areia);
+      border-left: 3px solid var(--terracota);
+      padding: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .form-comentario {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--rocha);
+      background: #FFFDF9;
+      color: var(--rocha);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .form-comentario input {
+      flex: 1 1 160px;
+      width: auto;
+    }
+
+    .sidebar h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--rocha);
+      padding-bottom: 6px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .ranking-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .ranking-lista li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--borda);
+      font-size: 0.92rem;
+    }
+
+    .ranking-lista li:last-child { border-bottom: 0; }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .filtros button.ativo {
+      background: var(--rocha);
+      color: var(--papel);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 47, 47, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.aberto { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--papel);
+      border: 3px solid var(--rocha);
+      box-shadow: 8px 8px 0 var(--rocha);
+      padding: 24px;
+    }
+
+    .campo { margin-bottom: 14px; }
+    .campo label {
+      display: block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .aviso {
+      background: var(--areia);
+      border: 1px solid var(--borda);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      font-family: system-ui, -apple-system, sans-serif;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno">
+      <div class="marca">
+        <svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="2" y="2" width="44" height="44" fill="#F4ECE1" stroke="#3B2F2F" stroke-width="2.5"/>
+          <polyline points="4,42 26,20 44,20" fill="none" stroke="#3B2F2F" stroke-width="2.5"/>
+          <circle cx="29" cy="14" r="7" fill="#B85D3B" stroke="#3B2F2F" stroke-width="2.2"/>
+        </svg>
+        <div>
+          <h1>Um Monte de Sísifo</h1>
+          <p>Um monte de quantidade e um monte de elevação — nostalgia terrosa de blog.</p>
+        </div>
+      </div>
+
+      <div class="acoes-topo">
+        <button class="btn-primario" id="btnAbrirEditor">+ Novo Post</button>
+        <button id="btnExportar">Exportar JSON</button>
+        <button id="btnResetar">Restaurar Exemplos</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="caixa">
+        <div class="filtros" id="filtrosCategoria"></div>
+      </div>
+      <div id="feedPosts"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="caixa">
+        <h3>Sobre o Monte</h3>
+        <p style="margin:0; font-size:0.95rem;">
+          Diário de bordo, vídeos duvidosos, crônicas e coisas que insistem em voltar toda semana.
+          No modo atual, os posts criados ficam salvos no <code>localStorage</code> do navegador.
+        </p>
+      </div>
+
+      <div class="caixa">
+        <h3>As Pedras Mais Pesadas</h3>
+        <ul class="ranking-lista" id="rankingPedras"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="modalEditor" aria-hidden="true">
+    <div class="modal">
+      <h2 style="margin-top:0;">Novo Post</h2>
+      <div class="aviso">
+        Dica: para vídeos, cole um link do YouTube (público ou não listado) ou selecione um arquivo <code>.mp4</code> local (arquivos locais não vão para outros dispositivos).
+      </div>
+
+      <form id="formPost">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input id="titulo" required placeholder="Ex.: Tentando resolver em 5 min o que levou 3 dias" />
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria">
+            <option>Subindo a Pedra</option>
+            <option>Ladeira Abaixo</option>
+            <option>Castigo Eterno</option>
+            <option>A Morte Enganada</option>
+            <option>Achados no Hades</option>
+            <option>Desabafo no Topo</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="tags">Tags (separadas por vírgula)</label>
+          <input id="tags" placeholder="nostalgia-2010, rotina, absurdo-de-camus" />
+        </div>
+
+        <div class="campo">
+          <label for="videoUrl">Link do vídeo (YouTube ou URL direta .mp4)</label>
+          <input id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+
+        <div class="campo">
+          <label for="videoArquivo">Ou anexar vídeo local (.mp4)</label>
+          <input id="videoArquivo" type="file" accept="video/mp4,video/webm" />
+        </div>
+
+        <div class="campo">
+          <label for="texto">Texto</label>
+          <textarea id="texto" rows="6" required placeholder="Escreva o post aqui..."></textarea>
+        </div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end;">
+          <button type="button" id="btnFecharEditor">Cancelar</button>
+          <button type="submit" class="btn-primario">Publicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "monte_de_sisifo_posts_v1";
+    const CATEGORIAS = [
+      "Todos",
+      "Subindo a Pedra",
+      "Ladeira Abaixo",
+      "Castigo Eterno",
+      "A Morte Enganada",
+      "Achados no Hades",
+      "Desabafo no Topo"
+    ];
+
+    const POSTS_INICIAIS = [
+      {
+        id: "post-1",
+        titulo: "Bem-vindos ao monte (de novo)",
+        categoria: "Desabafo no Topo",
+        tags: ["nostalgia-2010", "imagino-sisifo-feliz"],
+        data: "22/12/2026",
+        texto: "A internet mudou, os feeds ficaram infinitos e mesmo assim nada supera um blog com borda dura, cor de terra e gente escrevendo o que deu na telha.",
+        videoUrl: "",
+        pedras: 12,
+        comentarios: [
+          { autor: "Amigo #1", texto: "Faltava só o contador de visitas de 2008." }
+        ]
+      },
+      {
+        id: "post-2",
+        titulo: "Aquele plano infalível que durou 4 minutos",
+        categoria: "Ladeira Abaixo",
+        tags: ["a-pedra-rolou", "rotina"],
+        data: "20/12/2026",
+        texto: "Organizei tudo, abri três abas, fechei duas e descobri que o problema original estava esperando no topo.",
+        videoUrl: "",
+        pedras: 7,
+        comentarios: []
+      }
+    ];
+
+    let categoriaAtiva = "Todos";
+
+    function carregarPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(POSTS_INICIAIS));
+          return structuredClone(POSTS_INICIAIS);
+        }
+        return JSON.parse(raw);
+      } catch {
+        return structuredClone(POSTS_INICIAIS);
+      }
+    }
+
+    function salvarPosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function extrairYouTubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtu\.be\/|v\/|embed\/|watch\?v=|&v=)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function escaparHtml(str) {
+      return String(str)
+        .replaceAll("&", "&")
+        .replaceAll("<", "<")
+        .replaceAll(">", ">")
+        .replaceAll('"', """);
+    }
+
+    function renderMidia(post) {
+      const ytId = extrairYouTubeId(post.videoUrl);
+      if (ytId) {
+        return `<div class="midia"><iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen loading="lazy"></iframe></div>`;
+      }
+      if (post.videoUrl && /\.(mp4|webm)(\?.*)?$/i.test(post.videoUrl)) {
+        return `<div class="midia"><video src="${escaparHtml(post.videoUrl)}" controls preload="metadata"></video></div>`;
+      }
+      return "";
+    }
+
+    function renderFiltros() {
+      const el = document.getElementById("filtrosCategoria");
+      el.innerHTML = CATEGORIAS.map(cat => `
+        <button class="${cat === categoriaAtiva ? "ativo" : ""}" data-cat="${escaparHtml(cat)}">${escaparHtml(cat)}</button>
+      `).join("");
+
+      el.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          categoriaAtiva = btn.dataset.cat;
+          render();
+        });
+      });
+    }
+
+    function renderPosts(posts) {
+      const feed = document.getElementById("feedPosts");
+      const filtrados = categoriaAtiva === "Todos"
+        ? posts
+        : posts.filter(p => p.categoria === categoriaAtiva);
+
+      if (!filtrados.length) {
+        feed.innerHTML = `<div class="caixa"><p style="margin:0;">Nenhum post nessa categoria ainda.</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = filtrados.map(post => `
+        <article class="caixa post" data-id="${escaparHtml(post.id)}">
+          <div class="post-meta">
+            <span class="tag">${escaparHtml(post.categoria)}</span>
+            <span>${escaparHtml(post.data)}</span>
+            ${(post.tags || []).map(t => `<span>#${escaparHtml(t)}</span>`).join(" ")}
+          </div>
+          <h2>${escaparHtml(post.titulo)}</h2>
+          ${renderMidia(post)}
+          <div class="post-corpo"><p>${escaparHtml(post.texto)}</p></div>
+          <div class="post-rodape">
+            <button class="btn-primario btn-pedra" data-acao="pedra">+1 Pedra (${post.pedras || 0})</button>
+            <span>${(post.comentarios || []).length} comentário(s)</span>
+          </div>
+          <div class="comentarios">
+            ${(post.comentarios || []).map(c => `
+              <div class="comentario-item">
+                <strong>${escaparHtml(c.autor)}:</strong>${escaparHtml(c.texto)}
+              </div>
+            `).join("")}
+            <form class="form-comentario" data-acao="comentar">
+              <input name="autor" placeholder="Seu nome" required />
+              <input name="texto" placeholder="Escreva um comentário..." required />
+              <button type="submit">Comentar</button>
+            </form>
+          </div>
+        </article>
+      `).join("");
+
+      feed.querySelectorAll('[data-acao="pedra"]').forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.closest(".post").dataset.id;
+          const atual = carregarPosts();
+          const alvo = atual.find(p => p.id === id);
+          if (alvo) {
+            alvo.pedras = (alvo.pedras || 0) + 1;
+            salvarPosts(atual);
+            render();
+          }
+        });
+      });
+
+      feed.querySelectorAll('form[data-acao="comentar"]').forEach(form => {
+        form.addEventListener("submit", e => {
+          e.preventDefault();
+          const id = form.closest(".post").dataset.id;
+          const fd = new FormData(form);
+          const atual = carregarPosts();
+          const alvo = atual.find(p => p.id === id);
+          if (alvo) {
+            alvo.comentarios = alvo.comentarios || [];
+            alvo.comentarios.push({
+              autor: fd.get("autor").trim() || "Anônimo",
+              texto: fd.get("texto").trim()
+            });
+            salvarPosts(atual);
+            render();
+          }
+        });
+      });
+    }
+
+    function renderRanking(posts) {
+      const lista = document.getElementById("rankingPedras");
+      const top
